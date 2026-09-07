@@ -1,0 +1,238 @@
+{
+  "0": {
+    "title": "书名页",
+    "source": "text/part0000.html"
+  },
+  "1": {
+    "title": "版权页",
+    "source": "text/part0001.html"
+  },
+  "2": {
+    "title": "目录",
+    "source": "text/part0002.html"
+  },
+  "3": {
+    "title": "前言　从了解现状开始",
+    "source": "text/part0005.html"
+  },
+  "4": {
+    "title": "上篇　微观机制",
+    "source": "text/part0006.html"
+  },
+  "5": {
+    "title": "第一章　地方政府的权力与事务",
+    "source": "text/part0007_split_000.html"
+  },
+  "6": {
+    "title": "第一节　政府治理的特点",
+    "source": "text/part0007_split_001.html"
+  },
+  "7": {
+    "title": "第二节　外部性与规模经济",
+    "source": "text/part0007_split_002.html"
+  },
+  "8": {
+    "title": "第三节　复杂信息",
+    "source": "text/part0007_split_003.html"
+  },
+  "9": {
+    "title": "第四节　激励相容",
+    "source": "text/part0007_split_004.html"
+  },
+  "10": {
+    "title": "第五节　招商引资",
+    "source": "text/part0007_split_005.html"
+  },
+  "11": {
+    "title": "结语",
+    "source": "text/part0007_split_006.html"
+  },
+  "12": {
+    "title": "扩展阅读",
+    "source": "text/part0007_split_007.html"
+  },
+  "13": {
+    "title": "第二章　财税与政府行为",
+    "source": "text/part0008_split_000.html"
+  },
+  "14": {
+    "title": "第一节　分税制改革",
+    "source": "text/part0008_split_001.html"
+  },
+  "15": {
+    "title": "第二节　土地财政",
+    "source": "text/part0008_split_002.html"
+  },
+  "16": {
+    "title": "第三节　纵向不平衡与横向不平衡",
+    "source": "text/part0008_split_003.html"
+  },
+  "17": {
+    "title": "结语",
+    "source": "text/part0008_split_004.html"
+  },
+  "18": {
+    "title": "扩展阅读",
+    "source": "text/part0008_split_005.html"
+  },
+  "19": {
+    "title": "第三章　政府投融资与债务",
+    "source": "text/part0009_split_000.html"
+  },
+  "20": {
+    "title": "第一节　城投公司与土地金融",
+    "source": "text/part0009_split_001.html"
+  },
+  "21": {
+    "title": "第二节　地方政府债务",
+    "source": "text/part0009_split_002.html"
+  },
+  "22": {
+    "title": "第三节　招商引资中的地方官员",
+    "source": "text/part0009_split_003.html"
+  },
+  "23": {
+    "title": "结语",
+    "source": "text/part0009_split_004.html"
+  },
+  "24": {
+    "title": "扩展阅读",
+    "source": "text/part0009_split_005.html"
+  },
+  "25": {
+    "title": "第四章　工业化中的政府角色",
+    "source": "text/part0010_split_000.html"
+  },
+  "26": {
+    "title": "第一节　京东方与政府投资",
+    "source": "text/part0010_split_001.html"
+  },
+  "27": {
+    "title": "第二节　光伏发展与政府补贴",
+    "source": "text/part0010_split_002.html"
+  },
+  "28": {
+    "title": "第三节　政府产业引导基金",
+    "source": "text/part0010_split_003.html"
+  },
+  "29": {
+    "title": "结语",
+    "source": "text/part0010_split_004.html"
+  },
+  "30": {
+    "title": "扩展阅读",
+    "source": "text/part0010_split_005.html"
+  },
+  "31": {
+    "title": "下篇　宏观现象",
+    "source": "text/part0011.html"
+  },
+  "32": {
+    "title": "第五章　城市化与不平衡",
+    "source": "text/part0012_split_000.html"
+  },
+  "33": {
+    "title": "第一节　房价与居民债务",
+    "source": "text/part0012_split_001.html"
+  },
+  "34": {
+    "title": "第二节　不平衡与要素市场改革",
+    "source": "text/part0012_split_002.html"
+  },
+  "35": {
+    "title": "第三节　经济发展与贫富差距",
+    "source": "text/part0012_split_003.html"
+  },
+  "36": {
+    "title": "结语",
+    "source": "text/part0012_split_004.html"
+  },
+  "37": {
+    "title": "扩展阅读",
+    "source": "text/part0012_split_005.html"
+  },
+  "38": {
+    "title": "第六章　债务与风险",
+    "source": "text/part0013_split_000.html"
+  },
+  "39": {
+    "title": "第一节　债务与经济衰退",
+    "source": "text/part0013_split_001.html"
+  },
+  "40": {
+    "title": "第二节　债台为何高筑：欧美的教训",
+    "source": "text/part0013_split_002.html"
+  },
+  "41": {
+    "title": "第三节　中国的债务与风险",
+    "source": "text/part0013_split_003.html"
+  },
+  "42": {
+    "title": "第四节　化解债务风险",
+    "source": "text/part0013_split_004.html"
+  },
+  "43": {
+    "title": "结语",
+    "source": "text/part0013_split_005.html"
+  },
+  "44": {
+    "title": "扩展阅读",
+    "source": "text/part0013_split_006.html"
+  },
+  "45": {
+    "title": "第七章　国内国际失衡",
+    "source": "text/part0014_split_000.html"
+  },
+  "46": {
+    "title": "第一节　低消费与产能过剩",
+    "source": "text/part0014_split_001.html"
+  },
+  "47": {
+    "title": "第二节　中美贸易冲突",
+    "source": "text/part0014_split_002.html"
+  },
+  "48": {
+    "title": "第三节　再平衡与国内大循环",
+    "source": "text/part0014_split_003.html"
+  },
+  "49": {
+    "title": "结语",
+    "source": "text/part0014_split_004.html"
+  },
+  "50": {
+    "title": "扩展阅读",
+    "source": "text/part0014_split_005.html"
+  },
+  "51": {
+    "title": "第八章　总结：政府与经济发展",
+    "source": "text/part0015_split_000.html"
+  },
+  "52": {
+    "title": "第一节　地区间竞争",
+    "source": "text/part0015_split_001.html"
+  },
+  "53": {
+    "title": "第二节　政府的发展与转型",
+    "source": "text/part0015_split_002.html"
+  },
+  "54": {
+    "title": "第三节　发展目标与发展过程",
+    "source": "text/part0015_split_003.html"
+  },
+  "55": {
+    "title": "结语",
+    "source": "text/part0015_split_004.html"
+  },
+  "56": {
+    "title": "扩展阅读",
+    "source": "text/part0015_split_005.html"
+  },
+  "57": {
+    "title": "结束语",
+    "source": "text/part0016.html"
+  },
+  "58": {
+    "title": "参考文献",
+    "source": "text/part0017.html"
+  }
+}

@@ -1,0 +1,18 @@
+# Local reading materials; the game includes short excerpts and section metadata.
+*.epub
+/source/
+
+# Local browser sessions, screenshots, progress backups and verification reports.
+/.playwright-cli/
+/output/
+/scripts/browser-*.js
+/scripts/fixtures/
+
+# Machine-specific files and dependencies.
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+!.env.example
