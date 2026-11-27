@@ -2,13 +2,12 @@ const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let countFrame=0;
 function applyChapterTheme(c){
   const t=CHAPTER_THEMES[c.n-1],root=document.documentElement;
-  for(const [k,v]of Object.entries({'--accent':t.accent,'--green':t.accent,'--tint-rgb':t.rgb,'--glow-a':t.light,'--glow-b':t.warm,'--map-hue':`${t.hue}deg`,'--chapter-tempo':`${t.tempo}s`}))root.style.setProperty(k,v);
-  document.body.dataset.currentChapter=c.n;document.body.dataset.mood=t.key;
+  for(const [k,v]of Object.entries({'--accent':t.accent,'--green':t.accent,'--tint-rgb':t.rgb,'--chapter-tempo':`${t.tempo}s`}))root.style.setProperty(k,v);
+  document.body.dataset.currentChapter=c.n;document.body.dataset.mood=t.key;document.body.dataset.tab=state.tab;
   const result=assessDecision(c,sNow(),state.records[sNow().id]);
   document.body.dataset.outcome=result?(result.score<50?'strained':result.score<65?'cautious':'settled'):'open';
 }
 function atmosphereHTML(c){const t=CHAPTER_THEMES[c.n-1];return `<div class="chapter-atmosphere"><span class="mood-token"><i aria-hidden="true"></i>${t.label}</span><p>${t.emotion}</p><span class="mood-wave" aria-hidden="true">${'<i></i>'.repeat(7)}</span></div>`;}
-function cityMotionHTML(){return `<g class="city-motion" aria-hidden="true" pointer-events="none"><path class="city-stream stream-a" d="M226 118Q277 46 329 97"/><path class="city-stream stream-b" d="M436 157Q521 165 477 206"/><path class="city-stream stream-c" d="M357 294Q234 341 181 257"/><ellipse class="city-halo halo-government" cx="350" cy="140" rx="54" ry="25"/><ellipse class="city-halo halo-home" cx="413" cy="254" rx="66" ry="27"/><ellipse class="city-halo halo-factory" cx="174" cy="195" rx="53" ry="24"/><g class="growth-seed"><circle cx="188" cy="108" r="4"/><circle cx="198" cy="91" r="3"/><circle cx="202" cy="75" r="2"/></g></g>`;}
 function gradeRingHTML(a,small=false){return `<div class="grade-orbit ${small?'small':''}" style="--grade:${a.color};--score:${a.score}" role="img" aria-label="模型评级 ${a.grade}，${a.label}，${a.score} 分"><svg viewBox="0 0 112 112" aria-hidden="true"><circle class="orbit-track" cx="56" cy="56" r="47"/><circle class="orbit-progress" cx="56" cy="56" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-a.score}"/></svg><div><strong>${a.grade}</strong><span><b data-count-to="${a.score}">${a.score}</b> / 100</span></div></div>`;}
 function ratingMethodHTML(c,a){const t=CHAPTER_THEMES[c.n-1];return `<details class="rating-method"><summary>为什么是这个评级？</summary><p>本章更看重：${t.focus}。权重按六项指标依次为 ${t.weights.join(' / ')}，可在下方指标中对照。</p><p>得分 = 65 + 3 × 加权平均变化 − 短板扣分，再四舍五入并限制在 0–100。加权变化为 ${round(a.weighted,2)}；任一指标跌幅超过 8 点的部分，每点扣 1.5 分，本次扣 ${round(a.penalty,1)} 分。</p><p>S ≥ 90；A ≥ 80；B ≥ 65；C ≥ 50；D &lt; 50。评级基于本次外部条件下的长期结果，属于教学规则，不是原书结论或现实政策排名。</p></details>`;}
 function decisionAssessmentHTML(c,s,r){

@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>置身事内 · 01 模型样片</title>
+<style>
+:root{--paper:#f4efe5;--ink:#24332b;--muted:#5c6a5f;--line:rgba(64,54,42,.16);--sage:#536f5e;--terra:#b36952}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#e7dfd2;color:var(--ink);font-family:"Songti SC","Noto Serif SC",serif}
+.app{position:fixed;inset:0;background:#e7dfd2}
+.photo{position:absolute;inset:0;background:url('renders/plate-warm.jpg') center/cover no-repeat;filter:saturate(.92) contrast(1.02)}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,243,235,.995) 0%,rgba(247,243,235,.985) 35%,rgba(247,243,235,.82) 44%,rgba(247,243,235,.12) 58%,transparent 68%),linear-gradient(180deg,rgba(247,243,235,.55),transparent 20%,transparent 73%,rgba(247,243,235,.35))}
+.top{position:absolute;top:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:26px;padding:0 34px;border-bottom:1px solid var(--line);background:rgba(250,247,240,.64);backdrop-filter:blur(20px);font:10px/1 "SF Mono",Menlo,monospace;letter-spacing:.12em;color:#435147;z-index:5}
+.brand{font:500 15px/1 "Songti SC",serif;letter-spacing:.28em;color:var(--ink)}
+.top .spacer{flex:1}.top .tag{color:#798577}
+.copy{position:absolute;left:0;top:58px;bottom:0;width:41.5%;padding:44px 40px 36px 54px;display:flex;flex-direction:column;z-index:4}
+.eyebrow{font:9px/1 "SF Mono",monospace;letter-spacing:.2em;color:#8b6b4d}
+h1{font-size:44px;line-height:1.15;letter-spacing:.015em;font-weight:500;margin:16px 0 13px;max-width:420px}
+.lead{font-size:13px;line-height:2;color:#4a594f;max-width:390px;margin:0 0 22px}
+.role{font:9px/1.6 "SF Mono",monospace;color:#6f7d71;letter-spacing:.12em;margin-bottom:20px}
+.facts{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:28px}
+.fact{border:1px solid var(--line);background:rgba(255,255,255,.4);border-radius:999px;padding:6px 10px;font:9px/1 "SF Mono",monospace;color:#59675d}
+.rule{height:1px;background:var(--line);margin:auto 0 16px;width:100%}
+.note{font:9px/1.9 "SF Mono",monospace;color:#7b857a;letter-spacing:.04em}
+.note b{color:#4f6456;font-weight:400}
+.stage{position:absolute;left:41.5%;right:0;top:58px;bottom:0;z-index:2;pointer-events:none}
+.stage-label{position:absolute;left:26px;top:22px;font:9px/1 "SF Mono",monospace;letter-spacing:.15em;color:#46564a;background:rgba(251,248,242,.78);border:1px solid var(--line);padding:8px 11px;border-radius:4px}
+.live{position:absolute;right:26px;top:24px;font:9px/1 "SF Mono",monospace;letter-spacing:.12em;color:#4f6a57}
+.live i{display:inline-block;width:5px;height:5px;background:#5f806a;border-radius:50%;margin-right:6px;vertical-align:1px}
+.anchor{position:absolute;background:rgba(251,248,242,.85);border:1px solid var(--line);border-radius:5px;padding:7px 10px;font:10px/1.4 "Songti SC",serif;color:#33443a;box-shadow:0 8px 20px rgba(60,48,33,.08)}
+.anchor span{display:block;font:8px/1.5 "SF Mono",monospace;color:#7b877b;margin-top:2px}
+.a1{left:11%;bottom:30%}.a2{left:56%;bottom:21%}.a3{right:8%;bottom:37%}
+.hud{position:absolute;left:26px;right:26px;bottom:24px;display:grid;grid-template-columns:92px 1fr;gap:18px;padding:13px 15px;border:1px solid var(--line);background:rgba(251,248,242,.86);backdrop-filter:blur(12px);border-radius:8px;box-shadow:0 16px 40px rgba(60,48,33,.08)}
+.hud .big{font:400 30px/1 "SF Mono",monospace;letter-spacing:-.08em;color:#4f6b58}
+.hud .cap{font:8px/1.5 "SF Mono",monospace;color:#7e8a7e;letter-spacing:.1em}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end}
+.bar{font:8px/1.5 "SF Mono",monospace;color:#6e7a6d}.bar b{display:block;font:10px/1.5 "SF Mono",monospace;color:#35483b}
+.bar i{display:block;height:2px;background:#5f806a;margin-top:5px;width:66%}
+.footer{position:absolute;left:54px;bottom:18px;font:8px/1 "SF Mono",monospace;letter-spacing:.12em;color:#90988d}
+</style></head><body>
+<div class="app">
+  <div class="photo"></div><div class="veil"></div>
+  <header class="top"><span class="brand">置身事内</span><span class="tag">01 / 政务中枢 · MODEL STUDY</span><span class="spacer"></span><span class="tag">白昼纸模 · 离线渲染</span><span class="tag">QINGCHUAN</span></header>
+  <main class="copy">
+    <div class="eyebrow">CHAPTER 01 / 08 · 协同</div>
+    <h1>一座城的难题，<br>该由谁来拍板？</h1>
+    <div class="role">你的角色 / 市级项目协调人</div>
+    <p class="lead">青川市准备引入一家新工厂。用地、道路、环评和招工分属不同部门。企业已经等了两个月，每个窗口都说：还需要另一个部门的意见。</p>
+    <div class="facts"><span class="fact">5 个部门参与</span><span class="fact">项目等待 2 个月</span><span class="fact">权限分散在条与块</span></div>
+    <div class="rule"></div>
+    <div class="note">模型研究 / <b>柱廊、漂浮屋顶、议会鼓形厅与水庭</b><br>Form study for the civic forum. Materials and city context are still being resolved.</div>
+  </main>
+  <section class="stage">
+    <div class="stage-label">QINGCHUAN / 青川 · 政务中枢</div><div class="live"><i></i>MODEL STUDY</div>
+    <div class="anchor a1">政府<span>资源与协调</span></div><div class="anchor a2">居民<span>收入与生活</span></div><div class="anchor a3">企业<span>生产与就业</span></div>
+    <div class="hud"><div><div class="big">50</div><div class="cap">城市六指标 / LIVE</div></div><div class="bars"><div class="bar">资源余量<b>50</b><i></i></div><div class="bar">经济活力<b>50</b><i></i></div><div class="bar">居民生活<b>50</b><i></i></div><div class="bar">偿债韧性<b>50</b><i></i></div><div class="bar">机会可及<b>50</b><i></i></div></div></div>
+  </section>
+  <div class="footer">31°14′N · 121°28′E &nbsp;&nbsp;/&nbsp;&nbsp; SAMPLE 01 — NOT FINAL ART</div>
+</div>
+</body></html>

@@ -1,0 +1,350 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>置身事内 · 青川</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1e2c25}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#8fb9ca;color:var(--ink);font-family:"Songti SC","Noto Serif SC",serif}
+#scene{position:fixed;inset:0;z-index:1}
+#sunhaze{position:fixed;left:-8%;top:-12%;width:52%;height:58%;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 35% 40%,rgba(255,236,184,.34),rgba(255,220,150,.10) 42%,transparent 70%);filter:blur(8px)}
+#vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 40%,rgba(15,35,32,.08) 76%,rgba(10,28,24,.24) 100%)}
+#grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+#loading{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#0c332f;color:#e8d8ba;font:10px/1.7 "SF Mono",monospace;letter-spacing:.24em}
+#loading.hide{display:none}
+
+/* ---------- top bar ---------- */
+.civbar{position:fixed;top:0;left:0;right:0;height:62px;z-index:10;display:flex;align-items:center;gap:24px;padding:0 24px;background:linear-gradient(180deg,rgba(8,38,34,.97),rgba(8,34,30,.91));border-bottom:1px solid rgba(201,155,84,.55);box-shadow:0 10px 30px rgba(5,22,19,.28);color:#f3e8d2;}
+.brand{display:flex;align-items:center;gap:11px;min-width:230px;flex:0 0 auto;flex-wrap:nowrap}.brand h1{white-space:nowrap}
+.crest{width:31px;height:35px;display:grid;place-items:center;background:linear-gradient(150deg,#d0a55e,#9a6f35);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);color:#0c332f;font:600 12px/1 "Songti SC",serif;box-shadow:inset 0 0 0 1px rgba(255,240,210,.5)}
+.brand h1{font:500 20px/1 "Songti SC",serif;letter-spacing:.18em;margin:0}
+.brand .sub{font:8px/1 "SF Mono",monospace;letter-spacing:.18em;color:#b7a98e;margin-top:5px}
+.brand .pop{font:9px/1 "SF Mono",monospace;color:#d8c8ae;border-left:1px solid rgba(201,155,84,.32);margin-left:9px;padding-left:12px;letter-spacing:.06em}
+.yields{display:flex;align-items:center;gap:7px;flex:1;justify-content:center}
+.yield{display:flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid rgba(201,155,84,.18);background:rgba(255,248,232,.035);border-radius:4px;font:10px/1 "SF Mono",monospace;color:#ede0c6;letter-spacing:.02em}
+.hexicon{width:16px;height:16px;display:grid;place-items:center;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);font:600 8px/1 "Songti SC",serif;color:#0c332f}
+.science{background:#72b6ce}.culture{background:#a691c4}.gold{background:#d7ac5e}.prod{background:#d58d55}.food,.eco{background:#96b96d}
+
+/* ---------- floating labels ---------- */
+.civ-label{font:9px/1.2 "SF Mono",monospace;color:#f3e7d2;background:rgba(9,38,33,.87);border:1px solid rgba(206,164,93,.55);border-radius:3px;padding:5px 8px;letter-spacing:.07em;box-shadow:0 5px 14px rgba(3,20,17,.25);white-space:nowrap;backdrop-filter:blur(3px)}
+.civ-label .dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.civ-label.city{padding:8px 13px;font:11px/1.2 "Songti SC",serif;letter-spacing:.12em;background:linear-gradient(180deg,rgba(13,56,49,.96),rgba(8,38,33,.92));border-color:rgba(206,164,93,.8);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.civ-label.city small{display:block;font:7px/1.4 "SF Mono",monospace;color:#b9a98c;letter-spacing:.16em;margin-top:3px}
+.civ-label.wonder{border-color:rgba(226,189,125,.9);color:#f7e7c6;background:linear-gradient(180deg,rgba(47,37,20,.9),rgba(20,40,33,.9))}
+.civ-label.yield{font:8px/1 "SF Mono",monospace;padding:3px 5px;background:rgba(248,240,223,.9);color:#32452f;border-color:rgba(78,60,34,.18);box-shadow:0 2px 7px rgba(20,30,20,.18)}
+.civ-label.yield b{font-weight:600}
+
+/* ---------- chapter / decision panel ---------- */
+.chapter-panel{position:fixed;left:24px;bottom:24px;width:385px;max-height:calc(100vh - 88px);z-index:10;background:linear-gradient(165deg,#f6ecd9,#ead9ba);color:var(--ink);border:1px solid #c9a15b;border-radius:8px;box-shadow:0 26px 60px rgba(9,30,25,.34),inset 0 1px 0 rgba(255,255,255,.7);overflow:hidden;display:flex;flex-direction:column}
+.chapter-panel::before{content:'';position:absolute;inset:5px;border:1px solid rgba(121,86,42,.22);border-radius:4px;pointer-events:none}
+.ch-head{background:linear-gradient(135deg,#0e3934,#164b42);padding:13px 19px 12px;color:#f2e3c7;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c9a15b}
+.ch-kicker{font:8px/1 "SF Mono",monospace;letter-spacing:.2em;color:#c7b18a}
+.ch-turn{font:8px/1 "SF Mono",monospace;letter-spacing:.1em;color:#a99a80}
+.ch-body{padding:17px 19px 12px;position:relative;overflow:auto;scrollbar-width:thin}
+.ch-body h2{font:500 25px/1.25 "Songti SC",serif;letter-spacing:.02em;margin:0 0 8px}
+.ch-body p{font-size:11px;line-height:1.9;color:#4c5a4e;margin:0 0 13px;max-width:330px}
+.policies{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.policy{display:grid;width:100%;text-align:left;grid-template-columns:26px 1fr;gap:8px;align-items:center;border:1px solid rgba(75,59,35,.18);background:rgba(255,255,255,.3);border-radius:4px;padding:7px 9px;position:relative;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.policy .seal{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:rgba(19,62,52,.1);border:1px solid rgba(19,62,52,.2);font:600 10px/1 "SF Mono",monospace;color:#2d5747}
+.policy b{display:block;font:500 11px/1.4 "Songti SC",serif;color:#263a2f}
+.policy small{display:block;font:8px/1.6 "SF Mono",monospace;color:#6d796b;letter-spacing:.01em}
+.policy.sel{border-color:#b68a44;background:linear-gradient(100deg,rgba(215,178,110,.2),rgba(255,255,255,.3));box-shadow:inset 0 0 0 1px rgba(201,155,84,.35)}
+.policy.sel::after{content:'已选';position:absolute;right:8px;top:7px;font:7px/1 "SF Mono",monospace;color:#8c6a37;letter-spacing:.12em}
+.ch-action{width:100%;border:1px solid #8d6b36;border-radius:3px;background:linear-gradient(180deg,#cfa45e,#af7e3c);color:#132f29;padding:10px;font:600 11px/1 "Songti SC",serif;letter-spacing:.14em;box-shadow:inset 0 1px 0 rgba(255,250,235,.5);transition:opacity .15s ease}
+.ch-foot{display:flex;justify-content:space-between;padding:0 19px 14px;font:7px/1.4 "SF Mono",monospace;color:#8c7b60;letter-spacing:.04em}
+
+/* ---------- city panel ---------- */
+.city-panel{position:fixed;right:24px;bottom:24px;width:300px;z-index:10;background:linear-gradient(170deg,rgba(13,53,46,.96),rgba(8,34,30,.96));border:1px solid rgba(201,155,84,.5);border-radius:7px;color:#efe3c9;box-shadow:0 24px 56px rgba(5,24,20,.36);overflow:hidden;}
+.city-head{padding:12px 15px 10px;border-bottom:1px solid rgba(201,155,84,.24);display:flex;align-items:baseline;justify-content:space-between}
+.city-head h3{font:500 18px/1 "Songti SC",serif;letter-spacing:.16em;margin:0;color:#f4e7ce}
+.city-head span{font:8px/1 "SF Mono",monospace;color:#b5a486;letter-spacing:.08em}
+.city-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(201,155,84,.16)}
+.cstat{padding:9px 10px;border-right:1px solid rgba(201,155,84,.10)}
+.cstat:last-child{border:0}
+.cstat b{display:block;font:400 17px/1 "SF Mono",monospace;color:#e4c17e;letter-spacing:-.02em}
+.cstat span{display:block;font:7px/1.6 "SF Mono",monospace;color:#9e9583;margin-top:3px;letter-spacing:.08em}
+.city-districts{padding:10px 13px 7px;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.dist{display:flex;align-items:center;gap:5px;font:9px/1.5 "Songti SC",serif;color:#d7c9b1}
+.dist i{width:5px;height:5px;border-radius:50%;flex:0 0 5px}
+.city-build{margin:2px 13px 13px;border-top:1px solid rgba(201,155,84,.18);padding-top:9px}
+.city-build .lbl{display:flex;justify-content:space-between;font:8px/1.4 "SF Mono",monospace;color:#b5a486;letter-spacing:.04em}
+.city-build .bar{height:3px;background:rgba(255,255,255,.08);margin-top:6px;position:relative}
+.city-build .bar i{position:absolute;left:0;top:0;bottom:0;width:64%;background:linear-gradient(90deg,#a77a3d,#e0bb79)}
+.turnhint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;font:8px/1 "SF Mono",monospace;letter-spacing:.16em;color:#f0e3c8;text-shadow:0 2px 8px rgba(0,0,0,.4);opacity:.8}
+.turnhint b{color:#e4bf7c;font-weight:400}
+.civmarker{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:10px;font:8px/1 "SF Mono",monospace;letter-spacing:.16em;color:#e6d7bd;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.civmarker i{width:26px;height:1px;background:linear-gradient(90deg,transparent,#c9a15b)}
+
+/* --- integrated chapter data --- */
+.ch-role{font:9px/1.5 "SF Mono",monospace;color:#7c6b4f;letter-spacing:.09em;margin-bottom:10px}
+.ch-facts{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.ch-fact{font:8px/1 "SF Mono",monospace;color:#5f6d5f;border:1px solid rgba(75,59,35,.16);background:rgba(255,255,255,.3);padding:5px 7px;border-radius:3px}
+.ch-body .policy:hover{border-color:rgba(182,138,68,.6)}
+.ch-action:disabled{opacity:.46;cursor:default;filter:saturate(.6)}
+/* result dialog */
+.report{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(6,24,21,.58);backdrop-filter:blur(7px)}
+.report[hidden]{display:none}
+.report-card{width:min(760px,92vw);max-height:86vh;overflow:auto;background:linear-gradient(160deg,#f6ecd9,#ead9ba);border:1px solid #c9a15b;border-radius:9px;box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.report-head{display:flex;align-items:flex-start;justify-content:space-between;background:linear-gradient(135deg,#0e3934,#164b42);padding:17px 21px 15px;border-bottom:1px solid #c9a15b;color:#f2e3c7}
+.report-head .eyebrow{font:8px/1 "SF Mono",monospace;letter-spacing:.2em;color:#c7b18a;margin-bottom:7px}
+.report-head h2{font:500 27px/1.2 "Songti SC",serif;margin:0;letter-spacing:.01em}
+.report-close{border:1px solid rgba(226,189,125,.4);background:transparent;color:#e7d3b0;border-radius:3px;width:28px;height:28px;font:12px/1 "SF Mono",monospace;cursor:pointer}
+.report-body{padding:18px 22px 20px}
+.rep-phase{font:8px/1 "SF Mono",monospace;letter-spacing:.16em;color:#8b6b3e;margin-bottom:9px}
+.rep-story{font:13px/1.95 "Songti SC",serif;color:#35483b;margin:0 0 14px;max-width:660px}
+.rep-metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;border-top:1px solid rgba(75,59,35,.17);border-bottom:1px solid rgba(75,59,35,.17);padding:11px 0;margin:0 0 13px}
+.rep-metric{display:flex;flex-direction:column;gap:3px}
+.rep-metric span{font:8px/1.4 "Songti SC",serif;color:#657263;white-space:nowrap}
+.rep-metric b{font:400 17px/1 "SF Mono",monospace;color:#2f4b3d}
+.rep-metric em{font:8px/1 "SF Mono",monospace;font-style:normal;color:#4e7d61}
+.rep-metric em.neg{color:#a65e4b}
+.rep-metric i{display:block;height:2px;background:#4f8068;margin-top:5px;max-width:100%}
+.rep-alloc{border-left:2px solid #b88a48;padding:2px 0 2px 11px;margin:0 0 15px}
+.rep-alloc span{font:8px/1 "SF Mono",monospace;letter-spacing:.12em;color:#8b6b3e}
+.rep-alloc p{font:11px/1.8 "Songti SC",serif;color:#4b5a4c;margin:4px 0 0}
+.rep-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(75,59,35,.17);padding-top:13px}
+.rep-actions .primary{border:1px solid #8d6b36;border-radius:3px;background:linear-gradient(180deg,#cfa45e,#af7e3c);color:#132f29;padding:10px 15px;font:600 11px/1 "Songti SC",serif;letter-spacing:.1em;cursor:pointer}
+.rep-actions .text-button{border:0;background:transparent;font:9px/1 "SF Mono",monospace;color:#7f6a4b;letter-spacing:.04em;cursor:pointer}
+#civ-intro{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 48%,#16483f 0%,#0a2b27 62%,#061e1b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f1e2c5;opacity:1;transition:opacity .9s ease,visibility .9s ease;pointer-events:none}
+#civ-intro.hide{opacity:0;visibility:hidden}
+#civ-intro .intro-kicker{font:9px/1 "SF Mono",monospace;letter-spacing:.32em;color:#c8a868;border-top:1px solid rgba(200,168,104,.55);border-bottom:1px solid rgba(200,168,104,.22);padding:11px 20px}
+#civ-intro h1{font:400 clamp(34px,4.2vw,64px)/1.14 "Songti SC",serif;text-align:center;letter-spacing:.06em;margin:0;text-shadow:0 18px 50px rgba(0,0,0,.28)}
+#civ-intro h1 em{font-style:normal;color:#e3bd7d}
+#civ-intro .intro-meta{display:flex;gap:24px;font:9px/1 "SF Mono",monospace;letter-spacing:.18em;color:#a99a80;margin-top:9px}
+#civ-intro .intro-meta span+span{border-left:1px solid rgba(200,168,104,.3);padding-left:24px}
+
+/* chapter/scene navigation */
+.civ-nav-btn{border:1px solid rgba(201,155,84,.35);background:rgba(255,248,232,.04);color:#d8c8ae;border-radius:4px;padding:8px 11px;font:9px/1 "SF Mono",monospace;letter-spacing:.08em;cursor:pointer}
+.civ-scenes{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 11px}
+.civ-scene{border:1px solid rgba(75,59,35,.2);background:rgba(255,255,255,.28);color:#52624f;width:23px;height:23px;border-radius:50%;font:9px/1 "SF Mono",monospace;cursor:pointer;position:relative}
+.civ-scene.active{background:#164b42;color:#f2e3c7;border-color:#164b42}
+.civ-scene.done::after{content:'';position:absolute;right:-1px;bottom:-1px;width:5px;height:5px;border-radius:50%;background:#6fa87e;border:1px solid #f6ecd9}
+/* nav drawer */
+.civ-nav{position:fixed;inset:0;z-index:35;background:rgba(6,24,21,.58);backdrop-filter:blur(7px);display:grid;place-items:center;padding:22px}
+.civ-nav[hidden]{display:none}
+.civ-nav-card{width:min(900px,94vw);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#f6ecd9,#ead9ba);border:1px solid #c9a15b;border-radius:9px;box-shadow:0 34px 90px rgba(0,0,0,.5);position:relative}
+.civ-nav-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;background:linear-gradient(135deg,#0e3934,#164b42);padding:17px 21px 15px;border-bottom:1px solid #c9a15b}
+.civ-nav-head .eyebrow{font:8px/1 "SF Mono",monospace;letter-spacing:.2em;color:#c7b18a;margin-bottom:7px}
+.civ-nav-head h2{font:500 26px/1.2 "Songti SC",serif;margin:0;color:#f2e3c7}
+.civ-nav-list{padding:8px 18px 18px}
+.nav-ch{border-bottom:1px solid rgba(75,59,35,.16);padding:11px 0 13px}
+.nav-ch:last-child{border:0}
+.nav-ch-head{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
+.nav-ch-head b{font:400 21px/1 "SF Mono",monospace;color:#b88a48;letter-spacing:-.04em}
+.nav-ch-head span{font:500 14px/1.2 "Songti SC",serif;color:#263d31}
+.nav-ch-head em{font:9px/1.3 "SF Mono",monospace;color:#7c8777;font-style:normal;letter-spacing:.02em}
+.nav-ch-head small{margin-left:auto;font:8px/1 "SF Mono",monospace;color:#9b896a}
+.nav-scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.nav-scene{display:grid;grid-template-columns:auto 1fr;gap:2px 7px;text-align:left;border:1px solid rgba(75,59,35,.16);background:rgba(255,255,255,.3);border-radius:4px;padding:7px 9px;cursor:pointer}
+.nav-scene b{grid-row:1/3;font:8px/1.5 "SF Mono",monospace;color:#9b7c4c;letter-spacing:.04em}
+.nav-scene span{font:10px/1.45 "Songti SC",serif;color:#34483b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-scene small{font:7px/1.4 "SF Mono",monospace;color:#8b9281}
+.nav-scene.active{border-color:#b68a44;background:linear-gradient(100deg,rgba(215,178,110,.24),rgba(255,255,255,.34));box-shadow:inset 0 0 0 1px rgba(201,155,84,.32)}
+.nav-scene.done b{color:#4f7f61}
+
+/* lab / learn sheets */
+.civ-sheet{position:fixed;inset:0;z-index:45;background:rgba(6,24,21,.58);backdrop-filter:blur(7px);display:grid;place-items:center;padding:22px}
+.civ-sheet[hidden]{display:none}
+.civ-sheet-card{width:min(980px,94vw);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#f6ecd9,#ead9ba);border:1px solid #c9a15b;border-radius:9px;box-shadow:0 34px 90px rgba(0,0,0,.5)}
+.civ-sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;background:linear-gradient(135deg,#0e3934,#164b42);padding:17px 21px 15px;border-bottom:1px solid #c9a15b}
+.civ-sheet-head .eyebrow{font:8px/1 "SF Mono",monospace;letter-spacing:.2em;color:#c7b18a;margin-bottom:7px}
+.civ-sheet-head h2{font:500 26px/1.2 "Songti SC",serif;margin:0;color:#f2e3c7;max-width:760px}
+.civ-sheet-body{padding:17px 21px 21px}
+.civ-sheet-intro{font:12px/1.9 "Songti SC",serif;color:#4d5d4f;margin:0 0 15px;max-width:790px}
+.lab-grid{display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;gap:20px}
+.lab-controls{display:flex;flex-direction:column;gap:12px}
+.lab-control{border-top:1px solid rgba(75,59,35,.18);padding-top:9px}
+.lab-control label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:10px/1.4 "Songti SC",serif;color:#3e5140}
+.lab-control output{font:400 15px/1 "SF Mono",monospace;color:#1d4a3e}
+.lab-control output small{font:8px/1 "SF Mono",monospace;color:#8b7b5e;margin-left:3px}
+.lab-control input[type=range]{width:100%;margin:9px 0 3px;accent-color:#a4773c;height:18px}
+.lab-ends{display:flex;justify-content:space-between;font:7px/1 "SF Mono",monospace;color:#9b8b6e}
+.lab-results{min-height:260px}
+.lab-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px}
+.lab-card{border:1px solid rgba(75,59,35,.16);background:rgba(255,255,255,.3);border-radius:4px;padding:9px 10px}
+.lab-card .lv{font:8px/1.4 "Songti SC",serif;color:#6b7868}
+.lab-card .lb{font:400 20px/1.15 "SF Mono",monospace;color:#254638;margin:3px 0 1px}
+.lab-card .lu{font:7px/1.4 "SF Mono",monospace;color:#8b8067}
+.lab-card .ln{font:8px/1.5 "Songti SC",serif;color:#64705f;margin-top:5px}
+.lab-card.bad{border-color:#bd8066;background:rgba(189,128,102,.10)}
+.lab-bars{border-top:1px solid rgba(75,59,35,.16);padding-top:10px}
+.lab-bar-row{display:grid;grid-template-columns:86px 1fr 52px;gap:8px;align-items:center;font:8px/1.5 "SF Mono",monospace;color:#5d6b5d;margin:5px 0}
+.lab-bar-bed{height:4px;background:rgba(72,59,40,.12);position:relative;overflow:hidden}
+.lab-bar-bed i{position:absolute;left:0;top:0;bottom:0;background:#a4773c}
+.lab-text{font:10px/1.8 "Songti SC",serif;color:#4e5f50;border-left:2px solid #b88a48;padding-left:10px;margin:12px 0 0}
+.lab-note{border-top:1px solid rgba(75,59,35,.18);margin-top:16px;padding-top:11px;font:9px/1.7 "Songti SC",serif;color:#6a7567}
+.lab-note summary{cursor:pointer;color:#7f6038;letter-spacing:.04em}
+.lab-note p{margin:7px 0}
+/* learn */
+.learn-summary{font:14px/1.9 "Songti SC",serif;color:#364a3c;margin:0 0 16px}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.learn-note{border:1px solid rgba(75,59,35,.16);background:rgba(255,255,255,.28);border-radius:4px;padding:11px 13px}
+.learn-note h3{font:500 12px/1.4 "Songti SC",serif;color:#264333;margin:0 0 5px}
+.learn-note p{font:9px/1.75 "Songti SC",serif;color:#5a695b;margin:0}
+.learn-quiz{border-top:1px solid rgba(75,59,35,.18);padding-top:13px;margin-top:13px}
+.learn-quiz h3{font:500 17px/1.5 "Songti SC",serif;color:#263d31;margin:0 0 9px}
+.learn-answer{display:block;width:100%;text-align:left;border:1px solid rgba(75,59,35,.16);background:rgba(255,255,255,.3);border-radius:4px;padding:9px 11px;margin:0 0 5px;font:10px/1.6 "Songti SC",serif;color:#3e5142;cursor:pointer}
+.learn-answer.right{border-color:#5f8a6c;background:rgba(95,138,108,.12)}
+.learn-answer.wrong{border-color:#b37158;background:rgba(179,113,88,.10)}
+.learn-feedback{font:9px/1.8 "Songti SC",serif;color:#5a6b5b;border-left:2px solid #b88a48;padding-left:9px;margin-top:8px}
+/* sandbox */
+.civ-sandbox{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px;background:linear-gradient(180deg,rgba(7,30,26,.62),transparent 19%,transparent 78%,rgba(7,30,26,.58))}
+.civ-sandbox[hidden]{display:none}
+.sb-civ-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;pointer-events:auto}
+.sb-civ-top .eyebrow{font:8px/1 "SF Mono",monospace;letter-spacing:.2em;color:#d6bd91}
+.sb-civ-top h2{font:500 27px/1.1 "Songti SC",serif;letter-spacing:.14em;color:#f4e7ce;margin:6px 0 0}
+.sb-civ-actions{display:flex;gap:6px}
+.sb-civ-metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;pointer-events:auto}
+.sb-civ-metric{border:1px solid rgba(201,155,84,.35);background:rgba(9,38,33,.78);border-radius:4px;padding:9px 11px;}
+.sb-civ-metric span{display:block;font:8px/1.4 "Songti SC",serif;color:#c9bba2}
+.sb-civ-metric b{display:block;font:400 21px/1 "SF Mono",monospace;color:#e4c17e;margin-top:4px}
+.sb-civ-metric i{display:block;height:2px;background:#c99b54;margin-top:6px}
+.sb-civ-hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);font:8px/1 "SF Mono",monospace;letter-spacing:.14em;color:#f0e3c8;opacity:.75}
+body.civ-sandbox-mode .civbar,body.civ-sandbox-mode .chapter-panel,body.civ-sandbox-mode .city-panel,body.civ-sandbox-mode .civmarker,body.civ-sandbox-mode .turnhint{display:none}
+body.civ-sandbox-mode #grain,body.civ-sandbox-mode #sunhaze,body.civ-sandbox-mode #vignette{display:none}
+@media(max-width:900px){
+  .lab-grid{grid-template-columns:1fr}.lab-cards{grid-template-columns:1fr 1fr}.learn-grid{grid-template-columns:1fr}
+  .civ-sheet{padding:10px}.civ-sheet-card{max-height:92vh}.civ-sheet-head h2{font-size:21px}
+  .sb-civ-metrics{grid-template-columns:repeat(3,1fr)}.civ-sandbox{padding:12px 12px 44px}
+  .sb-civ-top h2{font-size:20px}.sb-civ-hint{display:none}
+  .civbar{height:auto;min-height:58px;flex-wrap:wrap;gap:6px 10px;padding:8px 12px}
+  .brand{min-width:0;max-width:calc(100% - 120px);gap:8px}.brand .crest{width:26px;height:30px;font-size:10px;flex:0 0 26px}.brand h1{font-size:17px;letter-spacing:.12em}.brand .sub,.brand .pop{display:none}
+  .yields{order:4;flex:1 0 100%;justify-content:flex-start;gap:4px;overflow:auto;padding:2px 0}
+  .yield{font-size:8px;padding:3px 5px;gap:3px}.hexicon{width:13px;height:13px;font-size:6px}
+  .civ-nav-btn{padding:7px 8px;font-size:8px;white-space:nowrap}
+  .civmarker{display:none}
+  .chapter-panel{left:10px;right:10px;bottom:10px;width:auto;max-height:68vh;border-radius:7px;overflow:auto;display:block}
+  .ch-body{overflow:visible}
+  .ch-action{position:sticky;bottom:0;z-index:3;margin-top:4px;box-shadow:0 -10px 20px rgba(244,236,221,.9),0 -1px 0 rgba(75,59,35,.12)}
+  .ch-foot{position:relative;z-index:4;background:#f2e7d0}
+  .city-panel{display:none}
+  .civ-scene{width:21px;height:21px}
+  .ch-body h2{font-size:22px}.ch-body p{font-size:10px;line-height:1.8}
+  .ch-facts{gap:4px}.ch-fact{font-size:7px;padding:4px 6px}
+  .report-card{width:94vw;max-height:90vh}.report-head h2{font-size:21px}.rep-metrics{grid-template-columns:repeat(3,1fr)}
+  .report-body{padding:15px}.rep-story{font-size:11px}.rep-actions{flex-wrap:wrap;gap:8px}.rep-actions .primary{width:100%;order:-1}
+  .civ-nav{padding:10px}.civ-nav-card{width:96vw;max-height:92vh}.nav-scenes{grid-template-columns:1fr}
+  .turnhint{display:none}
+}
+
+/* chapter cut */
+.civ-cut{position:fixed;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 48%,#16483f 0%,#0a2b27 58%,#061e1b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;color:#f1e2c5;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility .32s ease;pointer-events:none}
+.civ-cut.show{opacity:1;visibility:visible}
+.civ-cut .cut-num{font:300 clamp(92px,12vw,160px)/.9 "SF Mono",monospace;letter-spacing:-.1em;color:#d9b271;text-shadow:0 24px 60px rgba(0,0,0,.28)}
+.civ-cut .cut-copy{text-align:center}
+.civ-cut .cut-copy .eyebrow{font:8px/1 "SF Mono",monospace;letter-spacing:.3em;color:#c8a868;margin-bottom:8px}
+.civ-cut .cut-copy h2{font:400 clamp(28px,3.4vw,46px)/1.2 "Songti SC",serif;letter-spacing:.08em;margin:0;color:#f4e6cb}
+.civ-cut .cut-copy p{font:10px/1.7 "SF Mono",monospace;letter-spacing:.12em;color:#a99a80;margin:7px 0 0}
+.civ-cut .cut-rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,#c9a15b,transparent);margin-top:6px}
+@media(max-width:900px){.civ-cut .cut-num{font-size:86px}.civ-cut .cut-copy h2{font-size:25px}.civ-cut .cut-copy .eyebrow{font-size:7px}}
+</style>
+<link rel="stylesheet" href="./river.css">
+<script type="importmap">{"imports":{"three":"/model/node_modules/three/build/three.module.js","three/addons/":"/model/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="scene"></div>
+<div id="sunhaze"></div><div id="vignette"></div><div id="grain"></div>
+<header class="civbar">
+  <div class="brand"><div class="crest">青</div><div><h1>青川</h1><div class="sub">QINGCHUAN · THE INSIDE VIEW</div></div><div class="pop">人口 1 · 忠诚 100</div></div>
+  <div class="yields" id="yields"></div>
+  <button class="civ-nav-btn" id="open-river">河流样片</button>
+  <button class="civ-nav-btn" id="open-nav">章节 / 情境</button>
+  <button class="civ-nav-btn" id="open-lab">机制实验</button>
+  <button class="civ-nav-btn" id="open-learn">章节精华</button>
+  <button class="civ-nav-btn" id="open-sandbox">沙盘</button>
+</header>
+<div class="civmarker" id="civmarker"></div>
+<aside class="chapter-panel">
+  <div class="ch-head"><span class="ch-kicker" id="ch-kicker"></span><span class="ch-turn" id="ch-turn"></span></div>
+  <div class="ch-body">
+    <div class="civ-scenes" id="civ-scenes"></div>
+    <div class="ch-role" id="ch-role"></div>
+    <h2 id="ch-title"></h2>
+    <p id="ch-brief"></p>
+    <div class="ch-facts" id="ch-facts"></div>
+    <div class="policies" id="policies"></div>
+    <button class="ch-action" id="execute" disabled>先选择一个方案</button>
+  </div>
+  <div class="ch-foot"><span>市政厅 / 决策牌</span><span>选择一项 · 影响六项城市指标</span></div>
+</aside>
+<aside class="city-panel">
+  <div class="city-head"><h3>青川</h3><span id="city-chapter"></span></div>
+  <div class="city-stats"><div class="cstat"><b>1</b><span>人口</span></div><div class="cstat"><b>100</b><span>忠诚</span></div><div class="cstat"><b>8</b><span>生产力</span></div></div>
+  <div class="city-districts">
+    <div class="dist"><i style="background:#c9a15b"></i>政务中枢</div><div class="dist"><i style="background:#72b6ce"></i>学宫</div>
+    <div class="dist"><i style="background:#d7ac5e"></i>市集</div><div class="dist"><i style="background:#d58d55"></i>工坊</div>
+    <div class="dist"><i style="background:#96b96d"></i>里坊</div><div class="dist"><i style="background:#a691c4"></i>剧场</div>
+    <div class="dist"><i style="background:#bc7054"></i>军营</div><div class="dist"><i style="background:#5b91a5"></i>港埠</div>
+  </div>
+  <div class="city-build"><div class="lbl"><span>正在建造</span><span>市民广场 · 4 回合</span></div><div class="bar"><i></i></div></div>
+</aside>
+<div class="turnhint">微缩城市 / <b>青川</b> · 拖动旋转 · 滚轮缩放</div>
+<div id="river-pins" class="river-pins" hidden></div>
+<section id="river-stage" class="river-stage" aria-label="临江与清河实时流域" hidden>
+  <div class="river-title"><span>青川流域</span><strong>一条河，两本账</strong></div>
+  <div class="river-controls" aria-label="流域机位与图层">
+    <button type="button" data-river-view="valley" aria-pressed="true">全景</button>
+    <button type="button" data-river-view="plant" aria-pressed="false">上游厂区</button>
+    <button type="button" data-river-view="downstream" aria-pressed="false">下游两岸</button>
+    <button type="button" id="river-boundary" aria-pressed="false">县界</button>
+    <button type="button" id="river-mood" aria-pressed="false" title="切换暖阳与暮色光照">暮色</button>
+    <div class="river-boundary-key" id="river-boundary-key" hidden>上游临江县 · 下游清河县</div>
+  </div>
+  <div class="river-key" aria-live="polite"><strong id="river-focus"></strong><p id="river-readout"></p></div>
+</section>
+<div id="civ-cut" class="civ-cut" hidden aria-hidden="true">
+  <div class="cut-num" id="cut-num">02</div>
+  <div class="cut-copy"><div class="eyebrow" id="cut-kicker">CHAPTER 02 / 08</div><h2 id="cut-title"></h2><p id="cut-sub"></p></div>
+  <div class="cut-rule"></div>
+</div>
+<div id="lab-view" class="civ-sheet" hidden>
+  <div class="civ-sheet-card">
+    <div class="civ-sheet-head"><div><div class="eyebrow" id="lab-kicker">MECHANISM LAB / 机制实验</div><h2 id="lab-title">机制实验</h2></div><button class="report-close" id="lab-close" aria-label="关闭实验">✕</button></div>
+    <div class="civ-sheet-body">
+      <p class="civ-sheet-intro" id="lab-intro"></p>
+      <div class="lab-grid">
+        <div class="lab-controls" id="lab-controls"></div>
+        <div class="lab-results" id="lab-results"></div>
+      </div>
+      <details class="lab-note"><summary>模型怎么算 / 哪些没有算进去</summary><p id="lab-formula"></p><p id="lab-limit"></p></details>
+    </div>
+  </div>
+</div>
+<div id="learn-view" class="civ-sheet" hidden>
+  <div class="civ-sheet-card">
+    <div class="civ-sheet-head"><div><div class="eyebrow" id="learn-kicker">FIELD NOTES / 章节精华</div><h2 id="learn-title">章节精华</h2></div><button class="report-close" id="learn-close" aria-label="关闭章节精华">✕</button></div>
+    <div class="civ-sheet-body" id="learn-body"></div>
+  </div>
+</div>
+<div id="civ-sandbox" class="civ-sandbox" hidden>
+  <header class="sb-civ-top"><div><div class="eyebrow">URBAN SANDBOX / 青川沙盘</div><h2 id="sb-civ-title">青川</h2></div><div class="sb-civ-actions"><button class="civ-nav-btn" id="sb-rotate">自动旋转</button><button class="civ-nav-btn" id="sb-close">退出沙盘 ✕</button></div></header>
+  <div class="sb-civ-metrics" id="sb-civ-metrics"></div>
+  <div class="sb-civ-hint">拖动旋转 · 滚轮缩放 · 点击右上角退出</div>
+</div>
+<div id="civ-nav" class="civ-nav" hidden>
+  <div class="civ-nav-card" role="dialog" aria-modal="true" aria-labelledby="nav-title">
+    <div class="civ-nav-head"><div><div class="eyebrow">THE WHOLE CITY / 8 章 · 27 个情境</div><h2 id="nav-title">章节与情境</h2></div><button id="close-nav" class="report-close" aria-label="关闭章节列表">✕</button></div>
+    <div class="civ-nav-list" id="civ-nav-list"></div>
+  </div>
+</div>
+<div id="report" class="report" hidden role="dialog" aria-modal="true" aria-labelledby="rep-title">
+  <div class="report-card">
+    <div class="report-head"><div><div class="eyebrow" id="rep-eyebrow">DECISION REPORT / 当期反馈</div><h2 id="rep-title">方案</h2></div><button class="report-close" id="rep-close" aria-label="关闭结果">✕</button></div>
+    <div class="report-body">
+      <div class="rep-phase" id="rep-phase">第一幕 · 当期</div>
+      <p class="rep-story" id="rep-story"></p>
+      <div class="rep-metrics" id="rep-metrics"></div>
+      <div class="rep-alloc"><span>谁受益，谁付出</span><p id="rep-who"></p></div>
+      <div class="rep-actions"><button class="text-button" id="rep-reset">↶ 重做这一情境</button><button class="primary" id="rep-advance">让时间向前走 →</button></div>
+    </div>
+  </div>
+</div>
+<div id="loading">QINGCHUAN / ASSEMBLING THE CITY</div>
+<div id="civ-intro" aria-hidden="true">
+  <div class="intro-kicker">CHAPTER 01 / 08 · 协同</div>
+  <h1>一座城的难题，<br><em>该由谁来拍板？</em></h1>
+  <div class="intro-meta"><span>青川 · 政务中枢</span><span>1994 · 你的回合</span></div>
+</div>
+<script src="../app/content.js"></script>
+<script src="../app/engine.js"></script>
+<script src="./chapter.js"></script>
+<script type="module" src="./scene.js"></script>
+</body></html>

@@ -13,6 +13,21 @@
 __pycache__/
 *.py[cod]
 node_modules/
+.npm-cache/
 .env
 .env.*
 !.env.example
+
+# Local large raw source models, installers, and temporary screenshot dumps.
+/tools/
+/civ/*.png
+/civ/*.jpg
+/civ/shot*.mjs
+/civ/assets/river.glb
+/civ/assets/river-light.png
+/civ/assets/watershed-atlas*.jpg
+/civ/assets/hunyuan/*.glb
+/model/renders/
+/model/blender-config/
+/model/*.glb
+/model/*.blend
